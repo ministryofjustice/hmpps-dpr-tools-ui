@@ -1,18 +1,18 @@
 /* eslint no-param-reassign: 0 */
 
+import { components } from '@ministryofjustice/hmpps-digital-prison-reporting-frontend/api'
 import {
-  setup,
-  defaultClient,
-  TelemetryClient,
-  DistributedTracingModes,
   Contracts,
+  defaultClient,
+  DistributedTracingModes,
   getCorrelationContext,
+  setup,
+  TelemetryClient,
 } from 'applicationinsights'
 import { EnvelopeTelemetry } from 'applicationinsights/out/Declarations/Contracts'
-import { components } from '@ministryofjustice/hmpps-digital-prison-reporting-frontend/api'
-import { RequestHandler, Request, Response } from 'express'
-import { v4 } from 'uuid'
+import { Request, RequestHandler, Response } from 'express'
 import fs from 'fs'
+import { v4 } from 'uuid'
 import Dict = NodeJS.Dict
 
 const packageData = JSON.parse(fs.readFileSync('./package.json').toString())
@@ -34,12 +34,13 @@ export type ContextObject = {
 }
 
 type CustomData = {
-  uuid: string
+  userUuid: string
   activeCaseLoadId: string
   product?: string
   reportName?: string
   page?: number | string
 }
+
 const getCustomData = (
   params: Dict<string>,
   query: Request['query'],
@@ -72,7 +73,7 @@ const getCustomData = (
     }
 
     return {
-      uuid: id,
+      userUuid: id,
       activeCaseLoadId,
       product: reportName,
       reportName: variantName,
@@ -135,7 +136,7 @@ function addUserDataToRequests(envelope: EnvelopeTelemetry, contextObjects: Reco
       const properties = envelope.data.baseData?.properties
       envelope.data.baseData ??= {}
       envelope.data.baseData.properties = {
-        uuid: id,
+        userUuid: id,
         activeCaseLoadId: activeCaseLoad?.caseLoadId,
         ...properties,
       }
@@ -150,21 +151,21 @@ const addQueryDataToRequests = (
 ) => {
   const customProperties = contextObjects?.correlationContext?.customProperties
   const operationNameOverride = customProperties?.getProperty('operationName')
-  const uuidOverride = customProperties?.getProperty('uuid')
+  const userUuidOverride = customProperties?.getProperty('userUuid')
   const activeCaseLoadIdOverride = customProperties?.getProperty('activeCaseLoadId')
   const productOverride = customProperties?.getProperty('product')
   const reportNameOverride = customProperties?.getProperty('reportName')
   const pageOverride = customProperties?.getProperty('page')
   if (operationNameOverride && tags) {
     tags['ai.operation.name'] = operationNameOverride
-    tags['ai.operation.uuid'] = uuidOverride
+    tags['ai.operation.userUuid'] = userUuidOverride
     tags['ai.operation.activecaseloadid'] = activeCaseLoadIdOverride
     tags['ai.operation.product'] = productOverride
     tags['ai.operation.report_name'] = reportNameOverride
     tags['ai.operation.page'] = pageOverride
     if (data?.baseData) {
       data.baseData.properties.name = operationNameOverride
-      data.baseData.properties.uuid = uuidOverride
+      data.baseData.properties.userUuid = userUuidOverride
       data.baseData.properties.activeCaseloadId = activeCaseLoadIdOverride
       data.baseData.properties.product = productOverride
       data.baseData.properties.report_name = reportNameOverride
