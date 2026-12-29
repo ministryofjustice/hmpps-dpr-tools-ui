@@ -20,7 +20,7 @@
     "test:ci": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --runInBand",
     "security_audit": "npx audit-ci --config audit-ci.json",
     "int-test": "cypress run --config video=false",
-    "int-test-ui": "cypress open --e2e --browser electron",
+    "int-test-ui": "cypress open --e2e",
     "clean": "rm -rf dist build node_modules stylesheets",
     "setup": "npm ci && hmpps-npm-script-run-allowlist"
   },
@@ -88,6 +88,9 @@
     ]
   },
   "overrides": {
+    "cypress-axe": {
+      "cypress": "$cypress"
+    },
     "serialize-javascript": "^7.0.5",
     "mocha": {
       "glob": "^10.4.6"
@@ -170,7 +173,7 @@
     "chokidar": "^3.6.0",
     "concurrently": "^10.0.6",
     "cookie-session": "^2.1.1",
-    "cypress": "^15.21.1",
+    "cypress": "16.6.0",
     "cypress-axe": "1.7.0",
     "cypress-multi-reporters": "^2.0.5",
     "dotenv": "^18.0.8",

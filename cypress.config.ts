@@ -9,14 +9,16 @@ import tokenVerification from './cypress-tests/integration-tests/mockApis/tokenV
 import { resetStubs } from './cypress-tests/integration-tests/mockApis/wiremock'
 
 export default defineConfig({
+  defaultBrowser: 'chrome',
   chromeWebSecurity: false,
   fixturesFolder: 'cypress-tests/integration-tests/fixtures',
   screenshotsFolder: 'cypress-tests/integration-tests/screenshots',
   videosFolder: 'cypress-tests/integration-tests/videos',
   taskTimeout: 60000,
+  testTimeout: 60000,
   video: true,
   e2e: {
-    env: {
+    expose: {
       prisonBaseUrl: 'http://localhost:3007',
       probationBaseUrl: 'http://localhost:3005',
     },
