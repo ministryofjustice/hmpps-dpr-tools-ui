@@ -139,7 +139,7 @@
     "@bahmutov/cypress-esbuild-preprocessor": "github:bahmutov/cypress-esbuild-preprocessor",
     "@eslint/config-helpers": "0.7.0",
     "@jest/globals": "30.5.2",
-    "@ministryofjustice/hmpps-npm-script-allowlist": "0.0.6",
+    "@ministryofjustice/hmpps-npm-script-allowlist": "0.2.0",
     "@ministryofjustice/hmpps-precommit-hooks": "3.0.2",
     "@opentelemetry/instrumentation": "0.223.0",
     "@tsconfig/node24": "24.0.5",
